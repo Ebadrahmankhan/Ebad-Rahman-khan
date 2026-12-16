@@ -1,4 +1,35 @@
 
+/* CONTACT SECTION */
+
+.contact-section {
+    margin-top: 60px;
+}
+
+.contact-card {
+    background: #141519;
+    border: 1px solid #A88A4A;
+    border-radius: 12px;
+    padding: 25px;
+    max-width: 600px;
+}
+
+.contact-card p {
+    margin: 15px 0;
+}
+
+.contact-card strong {
+    color: #D6B46A;
+}
+
+.contact-card a {
+    color: #FFFFFF;
+    transition: 0.3s;
+}
+
+.contact-card a:hover {
+    color: #D6B46A;
+}
+
 /* NAVIGATION BAR */
 
 .navbar {
