@@ -1,13 +1,101 @@
-body {
-    background-color: lightblue;
+/* LUXURY WEBSITE DESIGN */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
 }
+
+body {
+    margin: 0;
+    padding: 60px 8%;
+    background: #090A0D;
+    color: #F5F2EA;
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.8;
+}
+
+/* Main Heading */
 
 h1 {
-    color: red;
+    color: #D6B46A;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 58px;
+    font-weight: 600;
+    letter-spacing: 2px;
     text-align: center;
+    border-bottom: 1px solid #A88A4A;
+    padding-bottom: 20px;
 }
 
+/* Section Headings */
+
+h2 {
+    color: #D6B46A;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 600;
+    margin-top: 45px;
+    letter-spacing: 1px;
+}
+
+/* Paragraphs */
+
 p {
-    color: green;
-    font-size: 20px;
+    color: #D0D0D0;
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 2;
+}
+
+/* Links */
+
+a {
+    color: #D6B46A;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+a:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
+
+/* Skills List */
+
+ul {
+    padding-left: 25px;
+    color: #F5F2EA;
+}
+
+li {
+    padding: 5px;
+    font-size: 15px;
+}
+
+/* Luxury Selection */
+
+::selection {
+    background: #D6B46A;
+    color: #090A0D;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+    body {
+        padding: 25px 6%;
+    }
+
+    h1 {
+        font-size: 40px;
+    }
+
+    h2 {
+        font-size: 28px;
+    }
+
+    p {
+        font-size: 14px;
+    }
 }
