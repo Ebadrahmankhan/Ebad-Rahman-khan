@@ -1,582 +1,525 @@
 
-/* =================================
-   1. GLOBAL SETTINGS
-================================= */
-
-:root {
-    --black: #08090d;
-    --black-light: #111319;
-    --black-card: #15171e;
-    --white: #ffffff;
-    --gold: #d4af37;
-    --gold-light: #f1d77b;
-    --gray: #b8bac2;
-    --border: rgba(212, 175, 55, 0.22);
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--black);
-    color: var(--white);
-    line-height: 1.7;
-    overflow-x: hidden;
-}
-
-a {
-    text-decoration: none;
-}
-
-section {
-    scroll-margin-top: 90px;
-}
-
-.gold-line {
-    width: 75px;
-    height: 3px;
-    background: var(--gold);
-    margin: 22px auto;
-    border-radius: 5px;
-}
-
-/* =================================
-   2. NAVIGATION BAR
-================================= */
-
-.navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    min-height: 78px;
-    padding: 12px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(8, 9, 13, 0.96);
-    backdrop-filter: blur(15px);
-    border-bottom: 1px solid var(--border);
-    z-index: 99999;
-}
-
-.logo,
-.footer-logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 30px;
-    font-weight: 700;
-    color: var(--white);
-}
-
-.logo span,
-.footer-logo span {
-    color: var(--gold);
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 27px;
-    list-style: none;
-}
-
-.nav-links a {
-    color: var(--white);
-    font-size: 13px;
-    transition: color 0.3s ease;
-}
-
-.nav-links a:hover {
-    color: var(--gold);
-}
-
-/* =================================
-   3. HERO SECTION
-================================= */
-
-.hero {
-    min-height: 100vh;
-    padding: 140px 20px 70px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    background:
-        radial-gradient(ellipse at top, #25200f 0%, transparent 45%),
-        linear-gradient(135deg, #08090d, #111319, #08090d);
-}
-
-.hero-content {
-    max-width: 850px;
-    margin: auto;
-}
-
-.eyebrow {
-    color: var(--gold);
-    font-size: 12px;
-    letter-spacing: 4px;
-    font-weight: 700;
-}
-
-.profile-frame {
-    width: 190px;
-    height: 190px;
-    margin: 30px auto;
-    padding: 5px;
-    border: 2px solid var(--gold);
-    border-radius: 50%;
-    box-shadow: 0 0 35px rgba(212, 175, 55, 0.25);
-    animation: float 4s ease-in-out infinite;
-}
-
-.profile-photo {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    object-fit: cover;
-    display: block;
-}
-
-.hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(38px, 6vw, 68px);
-    line-height: 1.2;
-    margin: 15px 0;
-}
-
-.hero h1 span,
-.section-heading h2 span {
-    color: var(--gold);
-}
-
-.hero h2 {
-    color: var(--gold-light);
-    font-weight: 400;
-    font-size: 22px;
-}
-
-.hero-description {
-    max-width: 650px;
-    margin: 25px auto;
-    color: var(--gray);
-}
-
-.hero-buttons {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 30px;
-}
-
-/* =================================
-   4. BUTTONS AND TRANSITIONS
-================================= */
-
-.btn {
-    display: inline-block;
-    padding: 13px 27px;
-    border-radius: 5px;
-    font-weight: 700;
-    transition: all 0.4s ease;
-}
-
-.btn-gold {
-    background: var(--gold);
-    color: var(--black);
-}
-
-.btn-outline {
-    border: 1px solid var(--gold);
-    color: var(--white);
-}
-
-.btn:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.25);
-    background: var(--white);
-    color: var(--black);
-}
-
-.scroll-down {
-    display: inline-block;
-    margin-top: 55px;
-    color: var(--gold);
-    font-size: 11px;
-    letter-spacing: 3px;
-}
-
-/* =================================
-   5. GENERAL SECTIONS
-================================= */
-
-.section {
-    padding: 100px 8%;
-}
-
-.dark-section {
-    background: var(--black-light);
-}
-
-.section-heading {
-    text-align: center;
-    margin-bottom: 55px;
-}
-
-.section-heading h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(32px, 5vw, 45px);
-    margin-top: 10px;
-}
-
-/* =================================
-   6. ABOUT SECTION
-================================= */
-
-.about-grid {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: 30px;
-    max-width: 1050px;
-    margin: auto;
-}
-
-.about-card,
-.about-highlight,
-.education-card,
-.feature-card,
-.experience-card,
-.contact-card {
-    background: var(--black-card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 35px;
-    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.10);
-    transition: all 0.4s ease;
-}
-
-.about-card:hover,
-.about-highlight:hover,
-.education-card:hover,
-.feature-card:hover,
-.experience-card:hover,
-.contact-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 15px 35px rgba(212, 175, 55, 0.24);
-    border-color: var(--gold);
-}
-
-.about-card h3,
-.experience-card h3 {
-    font-family: 'Playfair Display', serif;
-    color: var(--gold);
-    font-size: 26px;
-    margin-bottom: 20px;
-}
-
-.about-card p {
-    color: var(--gray);
-    margin-bottom: 15px;
-}
-
-.about-highlight {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    text-align: center;
-}
-
-.big-star {
-    font-size: 65px;
-    color: var(--gold);
-}
-
-.about-highlight h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 25px;
-    margin: 15px 0;
-}
-
-.about-highlight p {
-    color: var(--gray);
-}
-
-/* =================================
-   7. EDUCATION
-================================= */
-
-.education-card {
-    max-width: 600px;
-    margin: auto;
-    text-align: center;
-}
-
-.card-icon {
-    color: var(--gold);
-    font-size: 40px;
-    margin-bottom: 15px;
-}
-
-.card-label {
-    color: var(--gold);
-    letter-spacing: 3px;
-    font-size: 11px;
-}
-
-.education-card h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 29px;
-    margin: 12px 0;
-}
-
-.education-card h4 {
-    color: var(--gold-light);
-    font-size: 18px;
-}
-
-.education-card p:last-child {
-    color: var(--gray);
-    margin-top: 10px;
-}
-
-/* =================================
-   8. SKILLS AND INTERESTS
-================================= */
-
-.card-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-    max-width: 1150px;
-    margin: auto;
-}
-
-.feature-card {
-    text-align: center;
-}
-
-.feature-card .card-icon {
-    display: block;
-    font-size: 38px;
-}
-
-.feature-card h3 {
-    color: var(--gold);
-    font-size: 20px;
-    margin-bottom: 12px;
-}
-
-.feature-card p {
-    color: var(--gray);
-    font-size: 14px;
-}
-
-/* =================================
-   9. EXPERIENCE
-================================= */
-
-.experience-card {
-    max-width: 800px;
-    margin: auto;
-}
-
-.experience-card p {
-    color: var(--gray);
-}
-
-.small-note {
-    font-size: 13px;
-    margin-top: 15px;
-    color: var(--gold-light) !important;
-}
-
-/* =================================
-   10. CONTACT
-================================= */
-
-.contact-section {
-    background: #0d0f14;
-}
-
-.contact-intro {
-    max-width: 550px;
-    margin: 20px auto 0;
-    color: var(--gray);
-}
-
-.contact-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-    max-width: 1000px;
-    margin: auto;
-}
-
-.contact-card {
-    display: block;
-    text-align: center;
-    color: var(--white);
-}
-
-.contact-icon {
-    font-size: 38px;
-    color: var(--gold);
-}
-
-.contact-card h3 {
-    color: var(--gold);
-    margin: 12px 0;
-}
-
-.contact-card p {
-    color: var(--gray);
-    font-size: 14px;
-}
-
-/* =================================
-   11. FOOTER
-================================= */
-
-.footer {
-    background: #050609;
-    border-top: 1px solid var(--border);
-    padding: 40px 20px;
-    text-align: center;
-}
-
-.footer p {
-    color: var(--gray);
-    font-size: 13px;
-    margin: 8px 0;
-}
-
-.copyright {
-    font-size: 12px !important;
-}
-
-.back-top {
-    display: inline-block;
-    color: var(--gold);
-    margin-top: 15px;
-}
-
-/* =================================
-   12. ANIMATIONS
-================================= */
-
-@keyframes float {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-12px);
-    }
-}
-
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.reveal {
-    animation: fadeUp 1s ease both;
-}
-
-/* =================================
-   13. RESPONSIVE DESIGN
-================================= */
-
-@media (max-width: 900px) {
-    .navbar {
-        padding: 12px 4%;
-    }
-
-    .nav-links {
-        gap: 14px;
-    }
-
-    .nav-links a {
-        font-size: 12px;
-    }
-
-    .card-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 650px) {
-    .navbar {
-        flex-direction: column;
-        gap: 8px;
-        padding: 10px;
-    }
-
-    .logo {
-        font-size: 24px;
-    }
-
-    .nav-links {
-        gap: 12px;
-        justify-content: center;
-        flex-wrap: wrap;
-    }
-
-    .nav-links a {
-        font-size: 11px;
-    }
-
-    .section {
-        padding: 75px 6%;
-    }
-
-    .about-grid,
-    .card-grid,
-    .contact-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .hero {
-        padding-top: 155px;
-    }
-
-    .profile-frame {
-        width: 155px;
-        height: 155px;
-    }
-
-    .about-card,
-    .about-highlight,
-    .education-card,
-    .feature-card,
-    .experience-card,
-    .contact-card {
-        padding: 25px;
-    }
-}
-
-/* =================================
-   14. REDUCED MOTION ACCESSIBILITY
-================================= */
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-    }
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ebadur Rehman Khan | Medical Portfolio</title>
+
+    <meta name="description" content="Official medical portfolio of Ebadur Rehman Khan, medical graduate from Rokhan Medical University, Nangarhar, Afghanistan.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- PRELOADER -->
+    <div class="loader">
+        <span>ERK</span>
+    </div>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <a href="#home" class="logo">ERK<span>.</span></a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#interests">Interests</a>
+            <a href="#development">Development</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <a href="#contact" class="nav-button">Get In Touch</a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation menu">
+            ☰
+        </button>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">MEDICAL GRADUATE | AFGHANISTAN</span>
+
+            <h1>
+                Ebadur Rehman
+                <span>Khan.</span>
+            </h1>
+
+            <h2>Dedicated to Knowledge. Inspired by Healthcare.</h2>
+
+            <p>
+                A medical graduate from Rokhan Medical University,
+                with a passion for continuous learning, healthcare,
+                and making a positive difference in the community.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#about" class="btn btn-gold">Discover More</a>
+                <a href="#contact" class="btn btn-outline">Contact Me</a>
+            </div>
+
+            <div class="hero-location">
+                <span>⌖</span> Nangarhar, Afghanistan
+            </div>
+
+        </div>
+
+        <div class="hero-image-wrapper">
+            <div class="image-frame">
+                <img src="profile.jpg"
+                     alt="Portrait of Ebadur Rehman Khan"
+                     class="profile-image">
+            </div>
+
+            <div class="image-decoration"></div>
+            <span class="image-caption">MEDICAL PORTFOLIO</span>
+        </div>
+
+        <div class="hero-number">01 / 06</div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="section about-section" id="about">
+
+        <div class="section-heading">
+            <span class="section-label">GET TO KNOW ME</span>
+            <h2>About <span>Me</span></h2>
+            <div class="gold-line"></div>
+        </div>
+
+        <div class="about-grid">
+
+            <div class="about-text">
+                <h3>A Journey Built on Learning and Purpose.</h3>
+
+                <p>
+                    My name is Ebadur Rehman Khan. I am a medical
+                    graduate from Rokhan Medical University,
+                    based in Nangarhar, Afghanistan.
+                </p>
+
+                <p>
+                    I believe that knowledge, dedication, and
+                    continuous personal development are important
+                    parts of a meaningful professional journey.
+                </p>
+
+                <p>
+                    My interests include healthcare, community
+                    wellbeing, medical education, and lifelong learning.
+                </p>
+
+                <a href="#contact" class="text-link">
+                    Let's Connect <span>↗</span>
+                </a>
+            </div>
+
+            <div class="about-details">
+
+                <div class="detail-card">
+                    <span class="detail-icon">✦</span>
+                    <div>
+                        <h4>Full Name</h4>
+                        <p>Ebadur Rehman Khan</p>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <span class="detail-icon">⌖</span>
+                    <div>
+                        <h4>Location</h4>
+                        <p>Nangarhar, Afghanistan</p>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <span class="detail-icon">✚</span>
+                    <div>
+                        <h4>Education</h4>
+                        <p>Medical Graduate</p>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <span class="detail-icon">✉</span>
+                    <div>
+                        <h4>Email</h4>
+                        <p>ibad96@gmail.com</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- EDUCATION SECTION -->
+    <section class="section education-section" id="education">
+
+        <div class="section-heading">
+            <span class="section-label">ACADEMIC BACKGROUND</span>
+            <h2>My <span>Education</span></h2>
+            <div class="gold-line"></div>
+        </div>
+
+        <div class="education-card">
+
+            <div class="education-icon">✧</div>
+
+            <div class="education-info">
+                <span class="education-tag">MEDICAL EDUCATION</span>
+
+                <h3>Doctor of Medicine (MD)</h3>
+
+                <h4>Rokhan Medical University</h4>
+
+                <p>
+                    Completed medical education and developed
+                    an academic foundation in medical science
+                    and healthcare.
+                </p>
+
+                <span class="education-location">
+                    Nangarhar, Afghanistan
+                </span>
+            </div>
+
+            <div class="education-symbol">MD</div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MEDICAL INTERESTS -->
+    <section class="section interests-section" id="interests">
+
+        <div class="section-heading">
+            <span class="section-label">AREAS OF INTEREST</span>
+            <h2>Medical <span>Interests</span></h2>
+            <div class="gold-line"></div>
+
+            <p>
+                Areas that inspire my interest in healthcare
+                and professional development.
+            </p>
+        </div>
+
+        <div class="interests-grid">
+
+            <div class="interest-card">
+                <div class="interest-icon">✚</div>
+                <h3>Patient Care</h3>
+                <p>
+                    An interest in compassionate healthcare
+                    and patient wellbeing.
+                </p>
+                <span class="card-number">01</span>
+            </div>
+
+            <div class="interest-card">
+                <div class="interest-icon">♡</div>
+                <h3>Community Health</h3>
+                <p>
+                    Improving health awareness and
+                    community wellbeing.
+                </p>
+                <span class="card-number">02</span>
+            </div>
+
+            <div class="interest-card">
+                <div class="interest-icon">✧</div>
+                <h3>Medical Research</h3>
+                <p>
+                    Exploring medical knowledge and
+                    developments in science.
+                </p>
+                <span class="card-number">03</span>
+            </div>
+
+            <div class="interest-card">
+                <div class="interest-icon">+</div>
+                <h3>Preventive Medicine</h3>
+                <p>
+                    Promoting health awareness and
+                    disease prevention.
+                </p>
+                <span class="card-number">04</span>
+            </div>
+
+            <div class="interest-card">
+                <div class="interest-icon">♧</div>
+                <h3>Public Health</h3>
+                <p>
+                    Understanding healthcare challenges
+                    and healthier communities.
+                </p>
+                <span class="card-number">05</span>
+            </div>
+
+            <div class="interest-card">
+                <div class="interest-icon">⌘</div>
+                <h3>Medical Education</h3>
+                <p>
+                    Continuing to develop medical
+                    knowledge and understanding.
+                </p>
+                <span class="card-number">06</span>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- PROFESSIONAL DEVELOPMENT -->
+    <section class="section development-section" id="development">
+
+        <div class="section-heading">
+            <span class="section-label">LOOKING FORWARD</span>
+            <h2>Professional <span>Development</span></h2>
+            <div class="gold-line"></div>
+        </div>
+
+        <div class="development-grid">
+
+            <div class="development-card">
+                <span>01</span>
+                <h3>Continuous Learning</h3>
+                <p>
+                    Building knowledge through learning
+                    and educational opportunities.
+                </p>
+            </div>
+
+            <div class="development-card">
+                <span>02</span>
+                <h3>Personal Growth</h3>
+                <p>
+                    Developing communication, responsibility,
+                    and professional awareness.
+                </p>
+            </div>
+
+            <div class="development-card">
+                <span>03</span>
+                <h3>Community Contribution</h3>
+                <p>
+                    Supporting awareness and positive
+                    contributions to society.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+    <section class="section contact-section" id="contact">
+
+        <div class="section-heading">
+            <span class="section-label">LET'S CONNECT</span>
+            <h2>Get In <span>Touch</span></h2>
+            <div class="gold-line"></div>
+
+            <p>
+                For professional communication, enquiries,
+                or meaningful connections, feel free to contact me.
+            </p>
+        </div>
+
+        <div class="contact-grid">
+
+            <a href="tel:+93780719999" class="contact-card">
+                <span class="contact-icon">☎</span>
+                <h3>Phone</h3>
+                <p>+93 780 719999</p>
+                <span class="contact-action">Call Now ↗</span>
+            </a>
+
+            <a href="https://wa.me/93780719999"
+               target="_blank" rel="noopener"
+               class="contact-card">
+                <span class="contact-icon">◉</span>
+                <h3>WhatsApp</h3>
+                <p>Send a direct message</p>
+                <span class="contact-action">Chat Now ↗</span>
+            </a>
+
+            <a href="mailto:ibad96@gmail.com" class="contact-card">
+                <span class="contact-icon">✉</span>
+                <h3>Email</h3>
+                <p>ibad96@gmail.com</p>
+                <span class="contact-action">Send Email ↗</span>
+            </a>
+
+            <div class="contact-card">
+                <span class="contact-icon">⌖</span>
+                <h3>Address</h3>
+                <p>Nangarhar, Afghanistan</p>
+                <span class="contact-action">My Location</span>
+            </div>
+
+        </div>
+
+
+        <!-- WHATSAPP CONTACT FORM -->
+        <div class="message-box">
+
+            <div class="message-intro">
+                <span class="section-label">SEND A MESSAGE</span>
+                <h3>Let's Start a <span>Conversation.</span></h3>
+                <p>
+                    Fill in the form and send your message
+                    directly through WhatsApp.
+                </p>
+            </div>
+
+            <form id="contactForm">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="visitorName">Your Name</label>
+                        <input type="text" id="visitorName"
+                               placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="visitorEmail">Your Email</label>
+                        <input type="email" id="visitorEmail"
+                               placeholder="Enter your email" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="visitorSubject">Subject</label>
+                    <input type="text" id="visitorSubject"
+                           placeholder="What is your message about?" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="visitorMessage">Your Message</label>
+                    <textarea id="visitorMessage" rows="5"
+                              placeholder="Write your message here..."
+                              required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-gold send-button">
+                    Send Through WhatsApp ↗
+                </button>
+
+            </form>
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <a href="#home" class="footer-logo">ERK<span>.</span></a>
+
+        <p>
+            Ebadur Rehman Khan | Medical Portfolio
+        </p>
+
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <div class="footer-line"></div>
+
+        <p class="copyright">
+            © <span id="year"></span> Ebadur Rehman Khan.
+            All Rights Reserved.
+        </p>
+
+        <a href="#home" class="back-top">Back to Top ↑</a>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // MOBILE MENU
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", () => {
+            navLinks.classList.toggle("active");
+
+            menuToggle.textContent =
+                navLinks.classList.contains("active") ? "✕" : "☰";
+        });
+
+        // CLOSE MENU AFTER CLICK
+        document.querySelectorAll(".nav-links a").forEach(link => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("active");
+                menuToggle.textContent = "☰";
+            });
+        });
+
+        // WHATSAPP CONTACT FORM
+        document.getElementById("contactForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("visitorName").value.trim();
+            const email = document.getElementById("visitorEmail").value.trim();
+            const subject = document.getElementById("visitorSubject").value.trim();
+            const message = document.getElementById("visitorMessage").value.trim();
+
+            if (!name || !email || !subject || !message) {
+                alert("Please complete all fields.");
+                return;
+            }
+
+            const whatsappMessage =
+                "Hello Ebadur Rehman Khan!\n\n" +
+                "Name: " + name + "\n" +
+                "Email: " + email + "\n" +
+                "Subject: " + subject + "\n\n" +
+                "Message:\n" + message;
+
+            const whatsappURL =
+                "https://wa.me/93780719999?text=" +
+                encodeURIComponent(whatsappMessage);
+
+            window.open(whatsappURL, "_blank");
+
+        });
+
+        // AUTOMATIC COPYRIGHT YEAR
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        // REMOVE LOADER
+        window.addEventListener("load", () => {
+            document.querySelector(".loader").classList.add("loader-hidden");
+        });
+
+    </script>
+
+</body>
+</html>
