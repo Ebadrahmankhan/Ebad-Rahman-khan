@@ -199,6 +199,28 @@ li {
     transition: 0.3s;
 }
 
+/* ABOUT ME SECTION */
+
+.about-section {
+    max-width: 750px;
+    margin: 60px auto;
+    padding: 35px;
+    background: #141519;
+    border: 1px solid #A88A4A;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.about-section h2 {
+    color: #D6B46A;
+}
+
+.about-section p {
+    color: #F5F2EA;
+    line-height: 2;
+    font-size: 16px;
+}
+
 .profile-photo:hover {
     transform: scale(1.05);
 }
