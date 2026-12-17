@@ -339,3 +339,14 @@ footer {
         min-height: 550px;
     }
 }
+/* PROFILE PHOTO */
+.profile-photo {
+    width: 170px;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #c9a44c;
+    box-shadow: 0 8px 30px rgba(128, 0, 32, 0.45);
+    margin: 0 auto 25px;
+    display: block;
+}
