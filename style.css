@@ -350,3 +350,12 @@ footer {
     margin: 0 auto 25px;
     display: block;
 }
+.button {
+    transition: all 0.5s ease;
+}
+
+.button:hover {
+    transform: translateY(-5px);
+    background-color: #c9a44c;
+    color: #4b0018;
+}
