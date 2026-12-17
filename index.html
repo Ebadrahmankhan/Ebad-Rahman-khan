@@ -1,237 +1,582 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+/* =================================
+   1. GLOBAL SETTINGS
+================================= */
 
-    <title>Ebadur Rehman Khan | Medical Portfolio</title>
-    <meta name="description" content="Official medical portfolio of Ebadur Rehman Khan, medical graduate of Rokhan Medical University.">
+:root {
+    --black: #08090d;
+    --black-light: #111319;
+    --black-card: #15171e;
+    --white: #ffffff;
+    --gold: #d4af37;
+    --gold-light: #f1d77b;
+    --gray: #b8bac2;
+    --border: rgba(212, 175, 55, 0.22);
+}
 
-    <link rel="stylesheet" href="style.css">
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-</head>
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
 
-<body>
+a {
+    text-decoration: none;
+}
 
-<!-- NAVIGATION -->
-<header class="navbar">
-    <a href="#home" class="logo">ERK<span>.</span></a>
+section {
+    scroll-margin-top: 90px;
+}
 
-    <nav>
-        <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
-</header>
+.gold-line {
+    width: 75px;
+    height: 3px;
+    background: var(--gold);
+    margin: 22px auto;
+    border-radius: 5px;
+}
 
-<!-- HERO SECTION -->
-<section id="home" class="hero">
-    <div class="hero-content reveal">
+/* =================================
+   2. NAVIGATION BAR
+================================= */
 
-        <p class="eyebrow">WELCOME TO MY PROFESSIONAL PORTFOLIO</p>
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 78px;
+    padding: 12px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(8, 9, 13, 0.96);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+    z-index: 99999;
+}
 
-        <div class="profile-frame">
-            <img src="profile.jpg" alt="Ebadur Rehman Khan" class="profile-photo">
-        </div>
+.logo,
+.footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--white);
+}
 
-        <h1>Ebadur Rehman <span>Khan</span></h1>
+.logo span,
+.footer-logo span {
+    color: var(--gold);
+}
 
-        <h2>Medical Graduate</h2>
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+    list-style: none;
+}
 
-        <div class="gold-line"></div>
+.nav-links a {
+    color: var(--white);
+    font-size: 13px;
+    transition: color 0.3s ease;
+}
 
-        <p class="hero-description">
-            Dedicated to medical knowledge, professional growth,
-            healthcare excellence and making a positive contribution
-            to the community.
-        </p>
+.nav-links a:hover {
+    color: var(--gold);
+}
 
-        <div class="hero-buttons">
-            <a href="#about" class="btn btn-gold">Explore My Portfolio</a>
-            <a href="#contact" class="btn btn-outline">Contact Me</a>
-        </div>
+/* =================================
+   3. HERO SECTION
+================================= */
 
-        <a href="#about" class="scroll-down">SCROLL TO EXPLORE ↓</a>
-    </div>
-</section>
+.hero {
+    min-height: 100vh;
+    padding: 140px 20px 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at top, #25200f 0%, transparent 45%),
+        linear-gradient(135deg, #08090d, #111319, #08090d);
+}
 
-<!-- ABOUT SECTION -->
-<section id="about" class="section">
-    <div class="section-heading reveal">
-        <p class="eyebrow">INTRODUCTION</p>
-        <h2>About <span>Me</span></h2>
-        <div class="gold-line"></div>
-    </div>
+.hero-content {
+    max-width: 850px;
+    margin: auto;
+}
 
-    <div class="about-grid">
-        <div class="about-card reveal">
-            <h3>My Medical Journey</h3>
-            <p>
-                My name is Ebadur Rehman Khan. I am a medical
-                graduate of Rokhan Medical University.
-            </p>
-            <p>
-                I am passionate about medicine, healthcare,
-                continuous learning and professional development.
-                I believe that medical knowledge, dedication and
-                compassion are important in improving people's lives.
-            </p>
-            <p>
-                My goal is to continue expanding my knowledge,
-                developing my professional abilities and contributing
-                positively to healthcare and society.
-            </p>
-        </div>
+.eyebrow {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: 700;
+}
 
-        <div class="about-highlight reveal">
-            <span class="big-star">✦</span>
-            <h3>Knowledge. Dedication. Excellence.</h3>
-            <p>
-                A commitment to lifelong learning and professional growth.
-            </p>
-        </div>
-    </div>
-</section>
+.profile-frame {
+    width: 190px;
+    height: 190px;
+    margin: 30px auto;
+    padding: 5px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 35px rgba(212, 175, 55, 0.25);
+    animation: float 4s ease-in-out infinite;
+}
 
-<!-- EDUCATION -->
-<section id="education" class="section dark-section">
-    <div class="section-heading reveal">
-        <p class="eyebrow">ACADEMIC BACKGROUND</p>
-        <h2>My <span>Education</span></h2>
-        <div class="gold-line"></div>
-    </div>
+.profile-photo {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
 
-    <div class="education-card reveal">
-        <div class="card-icon">✦</div>
-        <p class="card-label">MEDICAL EDUCATION</p>
-        <h3>Doctor of Medicine (MD)</h3>
-        <h4>Rokhan Medical University</h4>
-        <p>Medical Graduate</p>
-    </div>
-</section>
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.2;
+    margin: 15px 0;
+}
 
-<!-- SKILLS -->
-<section id="skills" class="section">
-    <div class="section-heading reveal">
-        <p class="eyebrow">PROFESSIONAL DEVELOPMENT</p>
-        <h2>Medical <span>Interests</span></h2>
-        <div class="gold-line"></div>
-    </div>
+.hero h1 span,
+.section-heading h2 span {
+    color: var(--gold);
+}
 
-    <div class="card-grid">
+.hero h2 {
+    color: var(--gold-light);
+    font-weight: 400;
+    font-size: 22px;
+}
 
-        <div class="feature-card reveal">
-            <span class="card-icon">✚</span>
-            <h3>Medical Knowledge</h3>
-            <p>Continuous development of medical knowledge and understanding.</p>
-        </div>
+.hero-description {
+    max-width: 650px;
+    margin: 25px auto;
+    color: var(--gray);
+}
 
-        <div class="feature-card reveal">
-            <span class="card-icon">♡</span>
-            <h3>Patient Care</h3>
-            <p>Interest in compassionate, respectful and patient-centred care.</p>
-        </div>
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
 
-        <div class="feature-card reveal">
-            <span class="card-icon">✧</span>
-            <h3>Health Education</h3>
-            <p>Promoting health awareness and the importance of education.</p>
-        </div>
+/* =================================
+   4. BUTTONS AND TRANSITIONS
+================================= */
 
-        <div class="feature-card reveal">
-            <span class="card-icon">⌘</span>
-            <h3>Research & Learning</h3>
-            <p>Interest in scientific knowledge, research and lifelong learning.</p>
-        </div>
+.btn {
+    display: inline-block;
+    padding: 13px 27px;
+    border-radius: 5px;
+    font-weight: 700;
+    transition: all 0.4s ease;
+}
 
-        <div class="feature-card reveal">
-            <span class="card-icon">◎</span>
-            <h3>Communication</h3>
-            <p>Developing effective professional communication and teamwork.</p>
-        </div>
+.btn-gold {
+    background: var(--gold);
+    color: var(--black);
+}
 
-        <div class="feature-card reveal">
-            <span class="card-icon">✦</span>
-            <h3>Community Health</h3>
-            <p>Interest in healthcare awareness and community well-being.</p>
-        </div>
+.btn-outline {
+    border: 1px solid var(--gold);
+    color: var(--white);
+}
 
-    </div>
-</section>
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.25);
+    background: var(--white);
+    color: var(--black);
+}
 
-<!-- EXPERIENCE -->
-<section id="experience" class="section dark-section">
-    <div class="section-heading reveal">
-        <p class="eyebrow">MY PROFESSIONAL PROFILE</p>
-        <h2>Experience & <span>Development</span></h2>
-        <div class="gold-line"></div>
-    </div>
+.scroll-down {
+    display: inline-block;
+    margin-top: 55px;
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+}
 
-    <div class="experience-card reveal">
-        <h3>Professional Growth</h3>
-        <p>
-            This section is dedicated to documenting professional
-            experience, clinical training, internships, certificates
-            and future achievements.
-        </p>
-        <p class="small-note">
-            Professional experience and certifications can be added
-            here as they are confirmed.
-        </p>
-    </div>
-</section>
+/* =================================
+   5. GENERAL SECTIONS
+================================= */
 
-<!-- CONTACT -->
-<section id="contact" class="section contact-section">
-    <div class="section-heading reveal">
-        <p class="eyebrow">LET'S CONNECT</p>
-        <h2>Get In <span>Touch</span></h2>
-        <div class="gold-line"></div>
-        <p class="contact-intro">
-            For professional communication, collaboration and enquiries,
-            feel free to contact me.
-        </p>
-    </div>
+.section {
+    padding: 100px 8%;
+}
 
-    <div class="contact-grid">
+.dark-section {
+    background: var(--black-light);
+}
 
-        <a href="tel:YOUR_PHONE_NUMBER" class="contact-card reveal">
-            <span class="contact-icon">☎</span>
-            <h3>Phone</h3>
-            <p>Add your phone number</p>
-        </a>
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
 
-        <a href="https://wa.me/YOUR_WHATSAPP_NUMBER" target="_blank" rel="noopener noreferrer" class="contact-card reveal">
-            <span class="contact-icon">◉</span>
-            <h3>WhatsApp</h3>
-            <p>Message me directly</p>
-        </a>
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 45px);
+    margin-top: 10px;
+}
 
-        <a href="mailto:YOUR_EMAIL_ADDRESS" class="contact-card reveal">
-            <span class="contact-icon">✉</span>
-            <h3>Email</h3>
-            <p>Send me an email</p>
-        </a>
+/* =================================
+   6. ABOUT SECTION
+================================= */
 
-    </div>
-</section>
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 30px;
+    max-width: 1050px;
+    margin: auto;
+}
 
-<!-- FOOTER -->
-<footer class="footer">
-    <a href="#home" class="footer-logo">ERK<span>.</span></a>
-    <p>Ebadur Rehman Khan | Medical Portfolio</p>
-    <p class="copyright">© 2026 All Rights Reserved.</p>
-    <a href="#home" class="back-top">Back to Top ↑</a>
-</footer>
+.about-card,
+.about-highlight,
+.education-card,
+.feature-card,
+.experience-card,
+.contact-card {
+    background: var(--black-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 35px;
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.10);
+    transition: all 0.4s ease;
+}
 
-</body>
-</html>
+.about-card:hover,
+.about-highlight:hover,
+.education-card:hover,
+.feature-card:hover,
+.experience-card:hover,
+.contact-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(212, 175, 55, 0.24);
+    border-color: var(--gold);
+}
+
+.about-card h3,
+.experience-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.about-card p {
+    color: var(--gray);
+    margin-bottom: 15px;
+}
+
+.about-highlight {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+
+.big-star {
+    font-size: 65px;
+    color: var(--gold);
+}
+
+.about-highlight h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin: 15px 0;
+}
+
+.about-highlight p {
+    color: var(--gray);
+}
+
+/* =================================
+   7. EDUCATION
+================================= */
+
+.education-card {
+    max-width: 600px;
+    margin: auto;
+    text-align: center;
+}
+
+.card-icon {
+    color: var(--gold);
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.card-label {
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-size: 11px;
+}
+
+.education-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    margin: 12px 0;
+}
+
+.education-card h4 {
+    color: var(--gold-light);
+    font-size: 18px;
+}
+
+.education-card p:last-child {
+    color: var(--gray);
+    margin-top: 10px;
+}
+
+/* =================================
+   8. SKILLS AND INTERESTS
+================================= */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.feature-card {
+    text-align: center;
+}
+
+.feature-card .card-icon {
+    display: block;
+    font-size: 38px;
+}
+
+.feature-card h3 {
+    color: var(--gold);
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+/* =================================
+   9. EXPERIENCE
+================================= */
+
+.experience-card {
+    max-width: 800px;
+    margin: auto;
+}
+
+.experience-card p {
+    color: var(--gray);
+}
+
+.small-note {
+    font-size: 13px;
+    margin-top: 15px;
+    color: var(--gold-light) !important;
+}
+
+/* =================================
+   10. CONTACT
+================================= */
+
+.contact-section {
+    background: #0d0f14;
+}
+
+.contact-intro {
+    max-width: 550px;
+    margin: 20px auto 0;
+    color: var(--gray);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.contact-card {
+    display: block;
+    text-align: center;
+    color: var(--white);
+}
+
+.contact-icon {
+    font-size: 38px;
+    color: var(--gold);
+}
+
+.contact-card h3 {
+    color: var(--gold);
+    margin: 12px 0;
+}
+
+.contact-card p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+/* =================================
+   11. FOOTER
+================================= */
+
+.footer {
+    background: #050609;
+    border-top: 1px solid var(--border);
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.footer p {
+    color: var(--gray);
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+.copyright {
+    font-size: 12px !important;
+}
+
+.back-top {
+    display: inline-block;
+    color: var(--gold);
+    margin-top: 15px;
+}
+
+/* =================================
+   12. ANIMATIONS
+================================= */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reveal {
+    animation: fadeUp 1s ease both;
+}
+
+/* =================================
+   13. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 900px) {
+    .navbar {
+        padding: 12px 4%;
+    }
+
+    .nav-links {
+        gap: 14px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .navbar {
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+
+    .nav-links {
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .section {
+        padding: 75px 6%;
+    }
+
+    .about-grid,
+    .card-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding-top: 155px;
+    }
+
+    .profile-frame {
+        width: 155px;
+        height: 155px;
+    }
+
+    .about-card,
+    .about-highlight,
+    .education-card,
+    .feature-card,
+    .experience-card,
+    .contact-card {
+        padding: 25px;
+    }
+}
+
+/* =================================
+   14. REDUCED MOTION ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
