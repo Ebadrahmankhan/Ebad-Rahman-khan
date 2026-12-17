@@ -617,6 +617,22 @@ a {
         font-size: 12px;
     }
 
+/* Deep Maroon Box Shadow */
+
+.service-card,
+.card,
+.project-card {
+    box-shadow: 0 5px 15px rgba(128, 0, 32, 0.25);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.service-card:hover,
+.card:hover,
+.project-card:hover {
+    box-shadow: 0 10px 25px rgba(128, 0, 32, 0.40);
+    transform: translateY(-5px);
+}
+
     .section {
         padding: 75px 20px;
     }
