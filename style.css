@@ -1,18 +1,25 @@
 
 /* =========================================
-   1. GLOBAL SETTINGS AND COLORS
+   EBADUR REHMAN KHAN - LUXURY PORTFOLIO
+   MIDNIGHT BLACK | GOLD | WHITE
 ========================================= */
+
+/* 1. CSS VARIABLES */
 
 :root {
     --black: #08090d;
-    --black-light: #111319;
-    --black-card: #15171e;
-    --white: #ffffff;
+    --dark: #0d0f14;
+    --card: #141720;
+    --card-light: #191d27;
     --gold: #d4af37;
-    --gold-light: #f1d77b;
-    --gray: #b8bac2;
-    --border: rgba(212, 175, 55, 0.22);
+    --gold-light: #f0d77a;
+    --white: #ffffff;
+    --gray: #a5a8b0;
+    --border: rgba(212, 175, 55, 0.2);
+    --transition: all 0.35s ease;
 }
+
+/* 2. RESET */
 
 * {
     margin: 0;
@@ -22,53 +29,80 @@
 }
 
 body {
-    font-family: 'DM Sans', sans-serif;
     background: var(--black);
     color: var(--white);
-    line-height: 1.7;
+    font-family: 'Poppins', sans-serif;
     overflow-x: hidden;
+    line-height: 1.7;
 }
 
 a {
+    color: inherit;
     text-decoration: none;
 }
 
-section {
-    scroll-margin-top: 90px;
+button,
+input,
+textarea {
+    font: inherit;
 }
 
-.gold-line {
-    width: 75px;
-    height: 3px;
+img {
+    display: block;
+    max-width: 100%;
+}
+
+::selection {
     background: var(--gold);
-    margin: 22px auto;
-    border-radius: 5px;
+    color: var(--black);
 }
 
-/* =========================================
-   2. NAVIGATION BAR
-========================================= */
+/* 3. PRELOADER */
+
+.loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: var(--black);
+    display: grid;
+    place-items: center;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.loader span {
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 65px;
+    font-weight: 700;
+    animation: pulse 1.2s infinite;
+}
+
+.loader-hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* 4. NAVIGATION */
 
 .navbar {
+    width: 100%;
     position: fixed;
     top: 0;
     left: 0;
-    width: 100%;
-    min-height: 78px;
-    padding: 12px 8%;
+    z-index: 1000;
+    padding: 18px 8%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(8, 9, 13, 0.96);
+    background: rgba(8, 9, 13, 0.92);
     backdrop-filter: blur(15px);
     border-bottom: 1px solid var(--border);
-    z-index: 99999;
 }
 
 .logo,
 .footer-logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 30px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
     font-weight: 700;
     color: var(--white);
 }
@@ -81,130 +115,126 @@ section {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 27px;
-    list-style: none;
+    gap: 28px;
 }
 
 .nav-links a {
-    color: var(--white);
-    font-size: 13px;
-    transition: color 0.3s ease;
+    color: var(--gray);
+    font-size: 12px;
+    transition: var(--transition);
 }
 
 .nav-links a:hover {
     color: var(--gold);
 }
 
-/* =========================================
-   3. HERO SECTION
-========================================= */
+.nav-button {
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 10px 20px;
+    font-size: 12px;
+    transition: var(--transition);
+}
+
+.nav-button:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: none;
+    color: var(--gold);
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* 5. HERO */
 
 .hero {
     min-height: 100vh;
-    padding: 140px 20px 70px;
+    padding: 150px 10% 100px;
     display: flex;
-    justify-content: center;
     align-items: center;
-    text-align: center;
+    justify-content: space-between;
+    gap: 70px;
+    position: relative;
+    overflow: hidden;
+}
 
-    background:
-        radial-gradient(ellipse at top, #25200f 0%, transparent 45%),
-        linear-gradient(135deg, #08090d, #111319, #08090d);
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.06);
+    filter: blur(100px);
+    top: 15%;
+    right: 10%;
 }
 
 .hero-content {
-    max-width: 850px;
-    margin: auto;
+    flex: 1;
+    max-width: 650px;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 1s ease both;
 }
 
-.eyebrow {
+.eyebrow,
+.section-label {
     color: var(--gold);
-    font-size: 12px;
+    font-size: 11px;
+    font-weight: 600;
     letter-spacing: 4px;
-    font-weight: 700;
 }
-
-/* =========================================
-   4. PROFILE PHOTO
-========================================= */
-
-.profile-frame {
-    width: 190px;
-    height: 190px;
-    margin: 30px auto;
-    padding: 5px;
-    border: 2px solid var(--gold);
-    border-radius: 50%;
-
-    box-shadow:
-        0 0 20px rgba(212, 175, 55, 0.20),
-        0 0 35px rgba(212, 175, 55, 0.25);
-
-    animation: float 4s ease-in-out infinite;
-}
-
-.profile-photo {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    object-fit: cover;
-    display: block;
-}
-
-/* =========================================
-   5. HERO TEXT
-========================================= */
 
 .hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(38px, 6vw, 68px);
-    line-height: 1.2;
-    margin: 15px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(55px, 7vw, 90px);
+    line-height: 1.08;
+    margin: 25px 0;
+    font-weight: 600;
 }
 
 .hero h1 span,
-.section-heading h2 span {
+.hero h2 span,
+.section-heading h2 span,
+.about-text h3 span,
+.message-intro h3 span {
     color: var(--gold);
 }
 
 .hero h2 {
-    color: var(--gold-light);
+    font-size: 19px;
     font-weight: 400;
-    font-size: 22px;
+    margin-bottom: 18px;
 }
 
-.hero-description {
-    max-width: 650px;
-    margin: 25px auto;
+.hero-content > p {
     color: var(--gray);
+    max-width: 560px;
+    font-size: 14px;
+    margin-bottom: 32px;
 }
 
 .hero-buttons {
     display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
     gap: 15px;
-    margin-top: 30px;
+    flex-wrap: wrap;
 }
-
-.scroll-down {
-    display: inline-block;
-    margin-top: 55px;
-    color: var(--gold);
-    font-size: 11px;
-    letter-spacing: 3px;
-}
-
-/* =========================================
-   6. BUTTONS AND TRANSITIONS
-========================================= */
 
 .btn {
     display: inline-block;
-    padding: 13px 27px;
-    border-radius: 5px;
-    font-weight: 700;
-    transition: all 0.4s ease;
+    padding: 14px 27px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    border: 1px solid var(--gold);
+    cursor: pointer;
+    transition: var(--transition);
 }
 
 .btn-gold {
@@ -212,302 +242,541 @@ section {
     color: var(--black);
 }
 
+.btn-gold:hover {
+    background: var(--gold-light);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+}
+
 .btn-outline {
-    border: 1px solid var(--gold);
-    color: var(--white);
+    color: var(--gold);
+    background: transparent;
 }
 
-.btn:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.25);
-    background: var(--white);
+.btn-outline:hover {
+    background: var(--gold);
     color: var(--black);
+    transform: translateY(-4px);
 }
 
-/* =========================================
-   7. GENERAL SECTIONS
-========================================= */
+.hero-location {
+    color: var(--gray);
+    font-size: 12px;
+    margin-top: 35px;
+}
+
+.hero-location span {
+    color: var(--gold);
+    font-size: 20px;
+    margin-right: 8px;
+}
+
+/* 6. HERO PROFILE IMAGE */
+
+.hero-image-wrapper {
+    width: 360px;
+    flex-shrink: 0;
+    position: relative;
+    animation: fadeUp 1.3s ease both;
+}
+
+.image-frame {
+    width: 100%;
+    height: 460px;
+    padding: 12px;
+    border: 1px solid var(--gold);
+    position: relative;
+    z-index: 2;
+    background: var(--dark);
+}
+
+.profile-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.image-decoration {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--gold);
+    top: 25px;
+    left: 25px;
+    z-index: 1;
+}
+
+.image-caption {
+    display: block;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.hero-number {
+    position: absolute;
+    right: 5%;
+    bottom: 35px;
+    color: rgba(212, 175, 55, 0.35);
+    font-size: 12px;
+}
+
+/* 7. GENERAL SECTIONS */
 
 .section {
-    padding: 100px 8%;
-}
-
-.dark-section {
-    background: var(--black-light);
+    padding: 110px 10%;
 }
 
 .section-heading {
     text-align: center;
-    margin-bottom: 55px;
+    margin: 0 auto 60px;
+    max-width: 700px;
 }
 
 .section-heading h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(32px, 5vw, 45px);
-    margin-top: 10px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    line-height: 1.2;
+    margin: 12px 0;
 }
 
-/* =========================================
-   8. ABOUT SECTION
-========================================= */
+.section-heading > p {
+    color: var(--gray);
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.gold-line {
+    width: 65px;
+    height: 2px;
+    background: var(--gold);
+    margin: 20px auto;
+}
+
+/* 8. ABOUT */
+
+.about-section {
+    background: var(--dark);
+}
 
 .about-grid {
     display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: 30px;
-    max-width: 1050px;
-    margin: auto;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 60px;
+    align-items: center;
 }
 
-.about-card,
-.about-highlight,
-.education-card,
-.feature-card,
-.experience-card,
-.contact-card {
-
-    background: var(--black-card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 35px;
-
-    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.10);
-
-    transition: all 0.4s ease;
+.about-text h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    line-height: 1.3;
+    margin-bottom: 25px;
 }
 
-/* =========================================
-   9. DEEP GOLD BOX SHADOW AND HOVER
-========================================= */
-
-.about-card:hover,
-.about-highlight:hover,
-.education-card:hover,
-.feature-card:hover,
-.experience-card:hover,
-.contact-card:hover {
-
-    transform: translateY(-7px);
-
-    box-shadow:
-        0 15px 35px rgba(212, 175, 55, 0.24);
-
-    border-color: var(--gold);
-}
-
-.about-card h3,
-.experience-card h3 {
-    font-family: 'Playfair Display', serif;
-    color: var(--gold);
-    font-size: 26px;
-    margin-bottom: 20px;
-}
-
-.about-card p {
+.about-text p {
     color: var(--gray);
-    margin-bottom: 15px;
+    font-size: 13px;
+    margin-bottom: 18px;
 }
 
-.about-highlight {
+.text-link {
+    display: inline-block;
+    color: var(--gold);
+    margin-top: 15px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.text-link span {
+    margin-left: 8px;
+}
+
+.about-details {
+    display: grid;
+    gap: 15px;
+}
+
+.detail-card {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background: var(--card);
+    border: 1px solid transparent;
+    transition: var(--transition);
+}
+
+.detail-card:hover {
+    border-color: var(--gold);
+    transform: translateX(6px);
+}
+
+.detail-icon {
+    color: var(--gold);
+    font-size: 27px;
+    width: 40px;
     text-align: center;
 }
 
-.big-star {
-    font-size: 65px;
-    color: var(--gold);
+.detail-card h4 {
+    color: var(--white);
+    font-size: 13px;
 }
 
-.about-highlight h3 {
-    font-family: 'Playfair Display', serif;
+.detail-card p {
+    color: var(--gray);
+    font-size: 12px;
+}
+
+/* 9. EDUCATION */
+
+.education-section {
+    background: var(--black);
+}
+
+.education-card {
+    max-width: 850px;
+    margin: auto;
+    padding: 45px;
+    background: linear-gradient(135deg, var(--card), #0d1017);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.education-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 15px 40px rgba(212, 175, 55, 0.08);
+    transform: translateY(-5px);
+}
+
+.education-icon {
+    color: var(--gold);
+    font-size: 45px;
+}
+
+.education-tag {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.education-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    margin: 8px 0;
+}
+
+.education-info h4 {
+    color: var(--gold-light);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.education-info p {
+    color: var(--gray);
+    font-size: 12px;
+    margin: 12px 0;
+}
+
+.education-location {
+    color: var(--gray);
+    font-size: 11px;
+}
+
+.education-symbol {
+    margin-left: auto;
+    font-family: 'Cormorant Garamond', serif;
+    color: rgba(212, 175, 55, 0.13);
+    font-size: 85px;
+    font-weight: 700;
+}
+
+/* 10. MEDICAL INTERESTS - CSS GRID */
+
+.interests-section {
+    background: var(--dark);
+}
+
+.interests-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.interest-card {
+    background: var(--card);
+    padding: 35px 25px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.interest-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--gold);
+    box-shadow: 0 15px 35px rgba(212, 175, 55, 0.1);
+}
+
+.interest-icon {
+    font-size: 34px;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.interest-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.interest-card p {
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.card-number {
+    position: absolute;
+    right: 18px;
+    bottom: 8px;
+    color: rgba(212, 175, 55, 0.12);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+}
+
+/* 11. PROFESSIONAL DEVELOPMENT */
+
+.development-section {
+    background: var(--black);
+}
+
+.development-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.development-card {
+    padding: 35px;
+    border-left: 2px solid var(--gold);
+    background: var(--card);
+    transition: var(--transition);
+}
+
+.development-card:hover {
+    background: var(--card-light);
+    transform: translateY(-7px);
+}
+
+.development-card > span {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.development-card h3 {
+    font-family: 'Cormorant Garamond', serif;
     font-size: 25px;
     margin: 15px 0;
 }
 
-.about-highlight p {
+.development-card p {
     color: var(--gray);
+    font-size: 12px;
 }
 
-/* =========================================
-   10. EDUCATION
-========================================= */
-
-.education-card {
-    max-width: 600px;
-    margin: auto;
-    text-align: center;
-}
-
-.card-icon {
-    color: var(--gold);
-    font-size: 40px;
-    margin-bottom: 15px;
-}
-
-.card-label {
-    color: var(--gold);
-    letter-spacing: 3px;
-    font-size: 11px;
-}
-
-.education-card h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 29px;
-    margin: 12px 0;
-}
-
-.education-card h4 {
-    color: var(--gold-light);
-    font-size: 18px;
-}
-
-.education-card p:last-child {
-    color: var(--gray);
-    margin-top: 10px;
-}
-
-/* =========================================
-   11. SKILLS AND INTERESTS
-========================================= */
-
-.card-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-    max-width: 1150px;
-    margin: auto;
-}
-
-.feature-card {
-    text-align: center;
-}
-
-.feature-card .card-icon {
-    display: block;
-    font-size: 38px;
-}
-
-.feature-card h3 {
-    color: var(--gold);
-    font-size: 20px;
-    margin-bottom: 12px;
-}
-
-.feature-card p {
-    color: var(--gray);
-    font-size: 14px;
-}
-
-/* =========================================
-   12. EXPERIENCE
-========================================= */
-
-.experience-card {
-    max-width: 800px;
-    margin: auto;
-}
-
-.experience-card p {
-    color: var(--gray);
-}
-
-.small-note {
-    font-size: 13px;
-    margin-top: 15px;
-    color: var(--gold-light) !important;
-}
-
-/* =========================================
-   13. CONTACT SECTION
-========================================= */
+/* 12. CONTACT */
 
 .contact-section {
-    background: #0d0f14;
-}
-
-.contact-intro {
-    max-width: 550px;
-    margin: 20px auto 0;
-    color: var(--gray);
+    background: var(--dark);
 }
 
 .contact-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-    max-width: 1150px;
-    margin: auto;
+    gap: 15px;
 }
 
 .contact-card {
-    display: block;
+    padding: 28px 15px;
+    background: var(--card);
     text-align: center;
-    color: var(--white);
+    border: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+.contact-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.1);
 }
 
 .contact-icon {
-    font-size: 38px;
     color: var(--gold);
+    font-size: 30px;
 }
 
 .contact-card h3 {
-    color: var(--gold);
-    margin: 12px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    margin: 12px 0 5px;
 }
 
 .contact-card p {
     color: var(--gray);
-    font-size: 14px;
+    font-size: 11px;
     overflow-wrap: anywhere;
 }
 
-/* =========================================
-   14. FOOTER
-========================================= */
+.contact-action {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 10px;
+    margin-top: 15px;
+    letter-spacing: 1px;
+}
+
+/* 13. CONTACT FORM */
+
+.message-box {
+    max-width: 800px;
+    margin: 80px auto 0;
+    padding: 45px;
+    background: var(--card);
+    border: 1px solid var(--border);
+}
+
+.message-intro {
+    margin-bottom: 30px;
+}
+
+.message-intro h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 35px;
+    margin: 10px 0;
+}
+
+.message-intro p {
+    color: var(--gray);
+    font-size: 12px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    color: var(--gold);
+    font-size: 11px;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+    background: var(--black);
+    border: 1px solid #30333b;
+    color: var(--white);
+    outline: none;
+    resize: vertical;
+    font-size: 12px;
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.08);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #737783;
+}
+
+.send-button {
+    width: 100%;
+}
+
+/* 14. FOOTER */
 
 .footer {
-    background: #050609;
-    border-top: 1px solid var(--border);
-    padding: 40px 20px;
+    background: #06070a;
+    padding: 60px 10% 30px;
     text-align: center;
+    border-top: 1px solid var(--border);
 }
 
-.footer p {
+.footer-logo {
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+.footer > p {
     color: var(--gray);
-    font-size: 13px;
-    margin: 8px 0;
+    font-size: 12px;
 }
 
-.copyright {
-    font-size: 12px !important;
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 25px 0;
+}
+
+.footer-links a {
+    color: var(--gray);
+    font-size: 11px;
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+.footer-line {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    margin: 25px 0;
+}
+
+.footer .copyright {
+    font-size: 10px;
 }
 
 .back-top {
     display: inline-block;
     color: var(--gold);
-    margin-top: 15px;
+    font-size: 11px;
+    margin-top: 20px;
 }
 
-/* =========================================
-   15. ANIMATIONS
-========================================= */
-
-@keyframes float {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-12px);
-    }
-}
+/* 15. ANIMATIONS */
 
 @keyframes fadeUp {
     from {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(35px);
     }
 
     to {
@@ -516,91 +785,198 @@ section {
     }
 }
 
-.reveal {
-    animation: fadeUp 1s ease both;
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: scale(1.08);
+    }
 }
 
-/* =========================================
-   16. RESPONSIVE DESIGN
-========================================= */
+/* 16. TABLET RESPONSIVE */
 
-@media (max-width: 1000px) {
+@media (max-width: 1050px) {
 
     .navbar {
-        padding: 12px 4%;
+        padding: 15px 5%;
     }
 
     .nav-links {
-        gap: 14px;
+        gap: 15px;
     }
 
-    .nav-links a {
-        font-size: 12px;
+    .hero {
+        padding-left: 7%;
+        padding-right: 7%;
+        gap: 40px;
+    }
+
+    .hero-image-wrapper {
+        width: 300px;
+    }
+
+    .image-frame {
+        height: 400px;
     }
 
     .contact-grid {
         grid-template-columns: repeat(2, 1fr);
     }
+
 }
 
-@media (max-width: 650px) {
+/* 17. MOBILE RESPONSIVE */
 
-    body {
-        padding-top: 115px;
+@media (max-width: 800px) {
+
+    .menu-toggle {
+        display: block;
     }
 
-    .navbar {
-        flex-direction: column;
-        gap: 8px;
-        padding: 10px;
-    }
-
-    .logo {
-        font-size: 24px;
+    .nav-button {
+        display: none;
     }
 
     .nav-links {
-        gap: 12px;
-        justify-content: center;
-        flex-wrap: wrap;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--dark);
+        border-bottom: 1px solid var(--border);
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        padding: 25px;
+        gap: 22px;
     }
 
-    .nav-links a {
-        font-size: 11px;
+    .nav-links.active {
+        display: flex;
     }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 130px;
+        gap: 55px;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero-content > p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-image-wrapper {
+        width: 260px;
+    }
+
+    .image-frame {
+        height: 340px;
+    }
+
+    .hero-location {
+        margin-top: 25px;
+    }
+
+    .hero-number {
+        display: none;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .interests-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .development-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .education-symbol {
+        display: none;
+    }
+
+}
+
+/* 18. SMALL MOBILE */
+
+@media (max-width: 550px) {
 
     .section {
         padding: 75px 6%;
     }
 
-    .about-grid,
-    .card-grid,
+    .hero {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .hero h1 {
+        font-size: 55px;
+    }
+
+    .hero h2 {
+        font-size: 16px;
+    }
+
+    .section-heading h2 {
+        font-size: 40px;
+    }
+
+    .interests-grid {
+        grid-template-columns: 1fr;
+    }
+
     .contact-grid {
         grid-template-columns: 1fr;
     }
 
-    .hero {
-        padding-top: 155px;
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
     }
 
-    .profile-frame {
-        width: 155px;
-        height: 155px;
+    .message-box {
+        padding: 25px 18px;
     }
 
-    .about-card,
-    .about-highlight,
-    .education-card,
-    .feature-card,
-    .experience-card,
-    .contact-card {
+    .message-intro h3 {
+        font-size: 29px;
+    }
+
+    .education-card {
         padding: 25px;
+        flex-direction: column;
+        align-items: flex-start;
     }
+
+    .about-text h3 {
+        font-size: 32px;
+    }
+
+    .footer-links {
+        gap: 15px;
+    }
+
 }
 
-/* =========================================
-   17. ACCESSIBILITY
-========================================= */
+/* 19. REDUCED MOTION ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -609,6 +985,8 @@ section {
     *::after {
         scroll-behavior: auto !important;
         animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
+
 }
