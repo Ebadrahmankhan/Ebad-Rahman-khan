@@ -335,3 +335,59 @@ p {
     transform: scale(1.05);
 }
 
+/* CONTACT FORM */
+
+.message-form {
+    max-width: 600px;
+    margin: 60px auto;
+    padding: 30px;
+    background: #141519;
+    border: 1px solid #A88A4A;
+    border-radius: 12px;
+}
+
+.message-form h2 {
+    text-align: center;
+    color: #D6B46A;
+}
+
+.message-form label {
+    display: block;
+    color: #D6B46A;
+    margin-top: 18px;
+}
+
+.message-form input,
+.message-form textarea {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    background: #090A0D;
+    border: 1px solid #A88A4A;
+    border-radius: 6px;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.message-form input:focus,
+.message-form textarea:focus {
+    outline: 2px solid #D6B46A;
+}
+
+.message-form button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 22px;
+    background: #D6B46A;
+    color: #090A0D;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.message-form button:hover {
+    background: white;
+}
+
