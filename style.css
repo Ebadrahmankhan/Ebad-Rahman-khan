@@ -991,111 +991,98 @@ img {
 
 }
 
-/* =================================
-   PREMIUM INTERACTIVE EFFECTS
-   ================================= */
+/* =====================================================
+   20. PREMIUM FIXES AND FINAL DESIGN POLISH
+   These rules intentionally override earlier defaults.
+===================================================== */
 
-/* Smooth website interactions */
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 95px;
 }
 
-/* Beautiful link effects */
-a {
-    transition: color 0.3s ease, opacity 0.3s ease;
+body {
+    min-width: 320px;
 }
 
-a:hover {
-    color: #d4af37;
+/* Keep the navigation visible while scrolling */
+.navbar {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    min-height: 76px;
+    z-index: 9999;
+    padding: 14px clamp(18px, 6vw, 90px);
+    background: rgba(8, 9, 13, 0.96);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
 }
 
-/* Premium button effects */
-button,
-input[type="submit"] {
-    cursor: pointer;
-    transition: all 0.35s ease;
-}
-
-button:hover,
-input[type="submit"]:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
-}
-
-button:active,
-input[type="submit"]:active {
-    transform: scale(0.97);
-}
-
-/* Elegant form fields */
-input,
-textarea,
-select {
-    transition: all 0.3s ease;
-}
-
-input:focus,
-textarea:focus,
-select:focus {
-    outline: none;
-    border-color: #d4af37;
-    box-shadow: 0 0 12px rgba(212, 175, 55, 0.25);
-}
-
-/* Keyboard accessibility */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
-    outline: 2px solid #d4af37;
-    outline-offset: 4px;
-}
-
-/* Golden text selection */
-::selection {
-    background: #d4af37;
-    color: #08090d;
-}
-
-/* Beautiful image hover */
-img {
-   
-/* ==========================================
-   EBADUR REHMAN KHAN - PREMIUM UPGRADES
-   ========================================== */
-
-/* Smooth navigation when clicking sections */
-section[id] {
-    scroll-margin-top: 100px;
-}
-
-/* Animated golden navigation underline */
 .nav-links a {
     position: relative;
-    padding-bottom: 8px;
+    display: inline-block;
+    padding: 8px 0;
+    white-space: nowrap;
 }
 
 .nav-links a::after {
     content: "";
     position: absolute;
     left: 0;
-    bottom: 0;
+    bottom: 2px;
     width: 100%;
     height: 2px;
     background: var(--gold);
     transform: scaleX(0);
     transform-origin: right;
-    transition: transform 0.35s ease;
+    transition: transform 0.3s ease;
 }
 
-.nav-links a:hover::after {
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after {
     transform: scaleX(1);
     transform-origin: left;
 }
 
-/* Premium profile picture animation */
+.nav-button,
+.btn,
+.contact-card,
+.detail-card,
+.interest-card,
+.development-card,
+.education-card,
+.message-box {
+    border-radius: 8px;
+}
+
+/* Give anchored sections room below the fixed header */
+section[id] {
+    scroll-margin-top: 88px;
+}
+
+/* Hero spacing and balanced layout */
+.hero {
+    min-height: 100vh;
+    padding-top: 150px;
+    padding-bottom: 90px;
+    isolation: isolate;
+}
+
+.hero::before {
+    pointer-events: none;
+}
+
+.hero-image-wrapper {
+    max-width: 100%;
+}
+
 .image-frame {
     overflow: hidden;
+    border-radius: 4px;
+    box-shadow: 0 25px 65px rgba(0, 0, 0, 0.38);
 }
 
 .profile-image {
@@ -1103,81 +1090,313 @@ section[id] {
 }
 
 .hero-image-wrapper:hover .profile-image {
-    transform: scale(1.06);
-    filter: brightness(1.08);
+    transform: scale(1.045);
+    filter: brightness(1.07);
 }
 
-/* Elegant contact form */
-.message-box {
-    border-radius: 12px;
-    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+.image-decoration {
+    pointer-events: none;
 }
 
-/* Better contact card interaction */
+/* Consistent section headings */
+.section-heading h2 {
+    text-wrap: balance;
+}
+
+.gold-line {
+    box-shadow: 0 0 14px rgba(212, 175, 55, 0.35);
+}
+
+/* Cards: refined borders and smooth hover effects */
+.detail-card,
+.education-card,
+.interest-card,
+.development-card,
 .contact-card {
+    transition: transform 0.35s ease, border-color 0.35s ease,
+                box-shadow 0.35s ease, background 0.35s ease;
+}
+
+.interest-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    background: var(--gold);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.35s ease;
+}
+
+.interest-card:hover::before {
+    transform: scaleY(1);
+}
+
+/* Make contact links clearly clickable */
+a.contact-card {
     display: block;
     color: inherit;
-    border-radius: 8px;
+    overflow-wrap: anywhere;
 }
 
-/* Better keyboard accessibility */
-.nav-links a:focus-visible,
-.btn:focus-visible,
-.contact-card:focus-visible,
-.text-link:focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 5px;
+.contact-card:hover {
+    background: #191d27;
 }
 
-/* Elegant form placeholder */
+/* Form polish */
+.message-box {
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
 .form-group input,
 .form-group textarea {
     border-radius: 6px;
 }
 
-/* Premium golden button glow */
-.btn-gold:hover {
-    box-shadow:
-        0 5px 20px rgba(212, 175, 55, 0.25),
-        0 0 30px rgba(212, 175, 55, 0.12);
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--gold-light);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.09);
 }
 
-    transition: transform 0.5s ease, filter 0.5s ease;
+.send-button {
+    border-radius: 6px;
 }
 
-img:hover {
-    filter: brightness(1.08);
+/* Keyboard accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 4px;
 }
 
-/* Smooth card interactions */
-article,
-.service-card,
-.interest-card {
-    transition: transform 0.35s ease,
-                box-shadow 0.35s ease,
-                border-color 0.35s ease;
+/* Tablet and smaller laptop layouts */
+@media (max-width: 1050px) {
+    .navbar {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .nav-button {
+        padding: 9px 13px;
+        font-size: 11px;
+    }
+
+    .hero {
+        gap: 35px;
+    }
+
+    .hero h1 {
+        font-size: clamp(48px, 6vw, 72px);
+    }
+
+    .section {
+        padding-left: 7%;
+        padding-right: 7%;
+    }
 }
 
-article:hover,
-.service-card:hover,
-.interest-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 30px rgba(212, 175, 55, 0.12);
-    border-color: #d4af37;
+/* Mobile navigation and stacked content */
+@media (max-width: 800px) {
+    .navbar {
+        min-height: 68px;
+        padding: 12px 6%;
+    }
+
+    .logo {
+        font-size: 30px;
+    }
+
+    .menu-toggle {
+        display: block;
+        position: relative;
+        z-index: 10001;
+        padding: 4px 8px;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 22px 20px 28px;
+        background: rgba(13, 15, 20, 0.99);
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 18px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        width: fit-content;
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 115px 7% 85px;
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 45px;
+    }
+
+    .hero-content {
+        width: 100%;
+        max-width: 650px;
+    }
+
+    .hero h1 {
+        font-size: clamp(48px, 10vw, 68px);
+    }
+
+    .hero-content > p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-image-wrapper {
+        width: min(270px, 75vw);
+    }
+
+    .image-frame {
+        height: 350px;
+    }
+
+    .image-caption {
+        margin-top: 28px;
+    }
+
+    .hero-number {
+        display: none;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .interests-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .development-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
-/* Selected checkboxes */
-input[type="checkbox"]:checked {
-    accent-color: #d4af37;
+/* Small phones */
+@media (max-width: 550px) {
+    .section {
+        padding: 75px 6%;
+    }
+
+    .hero {
+        padding: 105px 6% 70px;
+    }
+
+    .hero h1 {
+        font-size: clamp(43px, 12vw, 56px);
+    }
+
+    .hero h2 {
+        font-size: 15px;
+    }
+
+    .eyebrow,
+    .section-label {
+        font-size: 9px;
+        letter-spacing: 2.5px;
+    }
+
+    .section-heading h2 {
+        font-size: 39px;
+    }
+
+    .interests-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .interest-card,
+    .development-card {
+        padding: 28px 22px;
+    }
+
+    .education-card {
+        padding: 25px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .education-symbol {
+        display: none;
+    }
+
+    .message-box {
+        padding: 25px 18px;
+        margin-top: 50px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .message-intro h3 {
+        font-size: 29px;
+    }
+
+    .about-text h3 {
+        font-size: 31px;
+    }
+
+    .footer {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
 }
 
-/* Respect reduced-motion preferences */
+/* Respect visitors who prefer less animation */
 @media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
     *,
     *::before,
     *::after {
-        scroll-behavior: auto !important;
         animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
 }
