@@ -1,6 +1,6 @@
 
 /* =========================================
-   EBADUR REHMAN KHAN - LUXURY PORTFOLIO
+   EBAD RAHMAN KHAN - LUXURY PORTFOLIO
    MIDNIGHT BLACK | GOLD | WHITE
 ========================================= */
 
@@ -989,4 +989,112 @@ img {
         transition-duration: 0.01ms !important;
     }
 
+}
+
+/* =================================
+   PREMIUM INTERACTIVE EFFECTS
+   ================================= */
+
+/* Smooth website interactions */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Beautiful link effects */
+a {
+    transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+a:hover {
+    color: #d4af37;
+}
+
+/* Premium button effects */
+button,
+input[type="submit"] {
+    cursor: pointer;
+    transition: all 0.35s ease;
+}
+
+button:hover,
+input[type="submit"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+}
+
+button:active,
+input[type="submit"]:active {
+    transform: scale(0.97);
+}
+
+/* Elegant form fields */
+input,
+textarea,
+select {
+    transition: all 0.3s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #d4af37;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.25);
+}
+
+/* Keyboard accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #d4af37;
+    outline-offset: 4px;
+}
+
+/* Golden text selection */
+::selection {
+    background: #d4af37;
+    color: #08090d;
+}
+
+/* Beautiful image hover */
+img {
+    transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+img:hover {
+    filter: brightness(1.08);
+}
+
+/* Smooth card interactions */
+article,
+.service-card,
+.interest-card {
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+}
+
+article:hover,
+.service-card:hover,
+.interest-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(212, 175, 55, 0.12);
+    border-color: #d4af37;
+}
+
+/* Selected checkboxes */
+input[type="checkbox"]:checked {
+    accent-color: #d4af37;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
 }
